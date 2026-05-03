@@ -97,8 +97,8 @@ const wrapperStyle = computed(() => ({
 }))
 
 const gridStyle = computed(() => ({
-  width: `${actualDisplaySize.value}px`,
-  height: `${actualDisplaySize.value}px`,
+  width: '100%',
+  height: '100%',
   position: 'absolute',
   top: 0,
   left: 0,
@@ -139,8 +139,12 @@ const getPixelPosition = (event) => {
   if (!canvas) return null
 
   const rect = canvas.getBoundingClientRect()
-  const x = Math.floor((event.clientX - rect.left) / props.pixelSize)
-  const y = Math.floor((event.clientY - rect.top) / props.pixelSize)
+  
+  const actualPixelSizeX = rect.width / props.canvasSize
+  const actualPixelSizeY = rect.height / props.canvasSize
+  
+  const x = Math.floor((event.clientX - rect.left) / actualPixelSizeX)
+  const y = Math.floor((event.clientY - rect.top) / actualPixelSizeY)
 
   if (x >= 0 && x < props.canvasSize && y >= 0 && y < props.canvasSize) {
     return { x, y }
