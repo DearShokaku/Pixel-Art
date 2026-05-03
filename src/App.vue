@@ -37,10 +37,6 @@
           :showPreview="showPreview"
           @colorPicked="handleColorPicked"
           @layerDataUpdated="handleLayerDataUpdated"
-          @mousedown="handleCanvasMouseDown"
-          @mousemove="handleCanvasMouseMove"
-          @mouseup="handleCanvasMouseUp"
-          @mouseleave="handleCanvasMouseUp"
         />
         <div v-else class="resizing-placeholder">
           <p>调整画布尺寸中...</p>
@@ -231,30 +227,6 @@ const handleLayerDataUpdated = (dataUrl) => {
   if (layers.value[currentLayerIndex.value]) {
     layers.value[currentLayerIndex.value].imageData = dataUrl
     saveToStorage()
-  }
-}
-
-const handleCanvasMouseDown = (e) => {
-  emitCanvasEvent('mousedown', e)
-}
-
-const handleCanvasMouseMove = (e) => {
-  emitCanvasEvent('mousemove', e)
-}
-
-const handleCanvasMouseUp = (e) => {
-  emitCanvasEvent('mouseup', e)
-}
-
-const emitCanvasEvent = (type, e) => {
-  const canvas = document.querySelector('.layer-canvas')
-  if (canvas) {
-    const event = new MouseEvent(type, {
-      clientX: e.clientX,
-      clientY: e.clientY,
-      bubbles: true
-    })
-    canvas.dispatchEvent(event)
   }
 }
 
